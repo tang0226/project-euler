@@ -68,6 +68,17 @@ def binToDec(strBin):
     currPow -= 1
   return currTotal
 
+def bubbleSort(values):
+  l = len(values)
+  valuesUse = values
+  for end in range(l - 1, 0, -1):
+    for start2 in range(0, end):
+      if valuesUse[start] > valuesUse[start + 1]:
+        store = valuesUse[start]
+        valuesUse[start] = valuesUse[start + 1]
+        valuesUse[start + 1] = store
+  return valuesUse
+
 def choose(n, k):
   return int(factorial(n) / (factorial(k) * factorial(n - k)))
 
@@ -149,22 +160,25 @@ def nextPrime(n):
       return r
 
 def sieve(n):
-  conditions = ([0, 0] + ([0, 1] * (((n - 1) // 2) + 1)))[ : n + 1]
-  primes = [2, 3]
-  currPrime = 3
-  while currPrime < floor(sqrt(n)) + 1:
-    print(currPrime)
-    conditions[currPrime] = 0
-    for x in range(currPrime ** 2, n + 1, currPrime):
-      conditions[x] = 0
-    while not conditions[currPrime]:
-      currPrime += 1
-    primes.append(currPrime)
-  #print(conditions)
-  for i in range(primes[-1] + 1, len(conditions)):
-    if conditions[i] == 1:
-      primes.append(i)
-  return primes
+  if n < 3: return []
+  if n == 3: return [2]
+  flag = [0] + [1, 0] * ((n - 1) // 2)
+  if n % 2 == 0: flag.append(1)
+  ps = [2, 3]
+  p = 3
+  pSq = 9
+  while pSq < n:
+    for i in range(pSq, n, p):
+      flag[i] = 0
+    p += 1
+    while not flag[p]: p += 1
+    ps.append(p)
+    pSq = p * p
+  p += 1
+  while p < n:
+    if flag[p]: ps.append(p)
+    p += 1
+  return ps
 
 def firstPrimes(n):
   r = [2]
